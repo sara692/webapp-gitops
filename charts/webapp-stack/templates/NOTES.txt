@@ -1,0 +1,11 @@
+Release "{{ .Release.Name }}" of chart {{ .Chart.Name }}-{{ .Chart.Version }} installed in namespace {{ .Release.Namespace }}.
+
+Check the Pods (MySQL needs up to 1 minute; a read server may restart once):
+  kubectl get pods -n {{ .Release.Namespace }}
+
+Open the app through the Ingress controller (use the admin context, second terminal):
+  kubectl --context minikube port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80
+  curl http://localhost:8080/api/info
+
+Replicas: webapp-api={{ .Values.app.replicaCount }}, mysql-write={{ .Values.mysqlWrite.replicaCount }}, mysql-read={{ .Values.mysqlRead.replicaCount }}
+Images:   {{ .Values.app.image.repository }}:{{ .Values.app.image.tag }}, {{ .Values.mysqlWrite.image.repository }}:{{ .Values.mysqlWrite.image.tag }}
